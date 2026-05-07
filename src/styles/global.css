@@ -1,0 +1,144 @@
+/* ============================================================
+   GLOBAL CSS — Student Evaluation Dashboard
+   ============================================================ */
+
+:root {
+  /* Brand Colors */
+  --peach:        #FED3C2;
+  --aqua:         #789A99;
+  --red:          #FF4C6A;
+  --green:        #4CFFA3;
+  --gold:         #FFD166;
+
+  /* Dark Surfaces */
+  --bg-base:      #080C14;
+  --bg-panel:     rgba(15, 22, 40, 0.72);
+  --bg-card:      rgba(20, 30, 55, 0.60);
+  --bg-row:       rgba(255, 255, 255, 0.025);
+  --bg-row-hover: rgba(255, 211, 194, 0.055);
+
+  /* Borders */
+  --border-dim:   rgba(255, 255, 255, 0.07);
+  --border-glow:  rgba(254, 211, 194, 0.25);
+  --border-aqua:  rgba(120, 154, 153, 0.30);
+
+  /* Text */
+  --text-primary:   #E8EAF2;
+  --text-secondary: rgba(200, 210, 230, 0.55);
+  --text-muted:     rgba(180, 190, 210, 0.35);
+
+  /* Typography */
+  --font-display: 'Orbitron', monospace;
+  --font-ui:      'Rajdhani', sans-serif;
+  --font-mono:    'Share Tech Mono', monospace;
+
+  /* Spacing */
+  --r-sm:  4px;
+  --r-md:  8px;
+  --r-lg:  12px;
+  --r-xl:  16px;
+
+  /* Glow */
+  --glow-peach: 0 0 20px rgba(254, 211, 194, 0.18);
+  --glow-aqua:  0 0 20px rgba(120, 154, 153, 0.22);
+  --glow-green: 0 0 14px rgba(76, 255, 163, 0.35);
+  --glow-red:   0 0 14px rgba(255, 76, 106, 0.35);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, button {
+  font-family: var(--font-ui);
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-glow); border-radius: 2px; }
+
+/* Number input hide arrows */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type=number] { -moz-appearance: textfield; }
+
+/* ---- Keyframes ---- */
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rowEnter {
+  from { opacity: 0; transform: translateX(-20px); max-height: 0; }
+  to   { opacity: 1; transform: translateX(0); max-height: 120px; }
+}
+
+@keyframes rowExit {
+  from { opacity: 1; transform: translateX(0) scaleY(1); max-height: 120px; }
+  to   { opacity: 0; transform: translateX(40px) scaleY(0); max-height: 0; }
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-30px) scale(1.04); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(76, 255, 163, 0.6); }
+  50%       { opacity: 0.7; box-shadow: 0 0 0 8px rgba(76, 255, 163, 0); }
+}
+
+@keyframes scanline {
+  from { background-position: 0 0; }
+  to   { background-position: 0 100%; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: var(--glow-peach); }
+  50%       { box-shadow: 0 0 35px rgba(254, 211, 194, 0.32); }
+}
+
+@keyframes borderDraw {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.88) translateY(-16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
